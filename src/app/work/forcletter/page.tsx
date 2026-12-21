@@ -94,8 +94,8 @@ export default function ForcletterPage() {
 
         <section id="dm-volume" aria-labelledby="volume-heading" className="mt-7 border-l-2 border-neutral-300 pl-4 text-sm">
           <h2 id="volume-heading" className="font-semibold">운영 규모와 집계 기준</h2>
-          <p className="mt-2 leading-6 text-neutral-700">2026년 10월 12일 운영 집계에서 직전 30일간 자동 DM은 약 4.3만 건, 활성 크리에이터는 2,700명 이상이었습니다.</p>
-          <p className="mt-1 text-sm leading-5 text-neutral-600">11월 5일 홈페이지에 표시한 13,847개 이상은 탈퇴를 제외한 누적 가입 계정 수입니다.</p>
+          <p className="mt-2 leading-6 text-neutral-700">2026년 12월 21일 운영 집계에서 월간 활성 크리에이터는 6,136명, 최근 30일간 자동 DM 발송 성공은 76,288건입니다.</p>
+          <p className="mt-1 text-sm leading-5 text-neutral-600">탈퇴를 제외한 누적 가입 계정은 19,000개 이상입니다.</p>
         </section>
 
         <figure className="mt-12">
@@ -118,33 +118,32 @@ export default function ForcletterPage() {
         </section>
 
         <section id="reels" aria-labelledby="reels-title" className="mt-12 border-t border-[var(--portfolio-rule)] pt-8">
-          <h2 id="reels-title" className="section-heading">댓글 자동 DM 릴스와 제작 자동화</h2>
+          <h2 id="reels-title" className="section-heading">마케팅 릴스와 제작 자동화</h2>
           <div className="mt-6 grid items-start gap-7 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)]">
             <figure className="mx-auto w-full max-w-60 sm:mx-0">
               <video
-                aria-label="포크레터 댓글 자동 DM 소개 릴스"
+                aria-label="포크레터 광고주 캠페인 마케팅 릴스"
                 className="aspect-[9/16] w-full rounded-xl bg-slate-900 object-contain"
                 controls
                 playsInline
                 preload="none"
-                poster="/work/forcletter/reel-poster.webp"
+                poster="/work/forcletter/reel-adam-campaign.jpg"
                 width={1080}
                 height={1920}
               >
-                <source src="/work/forcletter/reel-auto-dm.mp4" type="video/mp4" />
-                <a href="/work/forcletter/reel-auto-dm.mp4">댓글 자동 DM 영상 파일 열기</a>
+                <source src="/work/forcletter/reel-adam-campaign.mp4" type="video/mp4" />
+                <a href="/work/forcletter/reel-adam-campaign.mp4">마케팅 릴스 영상 파일 열기</a>
               </video>
-              <figcaption className="mt-2 text-sm leading-5 text-neutral-600">2026년 9월 공개 제품 데모 편집본 · 17초 · 자막·무음</figcaption>
+              <figcaption className="mt-2 text-sm leading-5 text-neutral-600">2026년 12월 16일 광고 집행 소재 · Adam 내레이션 · 17초</figcaption>
             </figure>
             <div className="space-y-5 leading-7 text-neutral-700">
               <div>
                 <h3 className="font-bold text-neutral-900">제품 화면이 보여줄 수 있는 약속만 담기</h3>
-                <p className="mt-1">링크를 반복해서 보내는 상황을 첫 장면으로 잡았습니다. 공식 제품 데모의 설정 카드를 확대해 댓글 키워드와 발송 문구를 함께 보여 주고, 자막으로 어떤 댓글에 안내가 나가는지 설명했습니다.</p>
-                <a href="https://forcreator.co.kr/instagram-auto-dm" target="_blank" rel="noopener noreferrer" className="text-link">댓글 자동 DM 제품 근거 ↗</a>
+                <p className="mt-1">광고주가 캠페인 모집과 지원자 선정에 드는 비용을 궁금해하는 상황에서 시작했습니다. 비즈니스 웹 화면을 녹화해 AI 촬영 가이드와 1차 선정까지의 무료 범위를 보여 주고, Adam 내레이션과 장면별 자막·효과음을 더했습니다. 12월 16일 실제 웹 가입 광고에 집행했습니다.</p>
               </div>
               <div className="border-t border-[var(--portfolio-rule)] pt-4">
                 <h3 className="font-bold text-neutral-900">소재 제작을 재개하고 광고 집행 기준을 따로 두었습니다</h3>
-                <p className="mt-1">후속 파이프라인은 촬영 프레임과 대본을 대조한 뒤 음성과 편집을 만들고, 해결하지 못한 불일치는 검토본에 표시합니다. 촬영용 계정과 쓰기 제한을 두고 단계별 산출물을 저장해, 한 편의 편집이 실패했을 때 완료한 촬영과 음성을 재사용할 수 있게 했습니다.</p>
+                <p className="mt-1">제작 파이프라인은 촬영 프레임과 대본을 대조한 뒤 음성과 편집을 만들고, 해결하지 못한 불일치는 검토본에 표시합니다. 촬영용 계정과 쓰기 제한을 두고 단계별 산출물을 저장해, 한 편의 편집이 실패했을 때 완료한 촬영과 음성을 재사용할 수 있게 했습니다.</p>
                 <p className="mt-2">11월 2일 국내 크리에이터용 소재 5편을 29분 6초 만에 제작했습니다. 배속별 검토본은 10개였고 이 실행에서 게시한 편은 0편이었습니다. 게재와 예산은 별도 어드민 설정에서 관리합니다.</p>
               </div>
               <Link href="/writing/marketing-reels-pipeline" className="text-link">릴스 제작 단계와 검증 범위 →</Link>

@@ -50,25 +50,25 @@ export function ForcletterOperations() {
         <Link href="/work/forcletter#dm-volume" className="portfolio-link">집계 기준 <span aria-hidden="true">→</span></Link>
       </div>
       <p className="mt-5 text-base leading-7 text-neutral-600">
-        <time dateTime="2026-10-12">2026년 10월 12일</time> 기준, 직전 30일 동안 <strong>크리에이터 2,700명 이상</strong>이 포크레터를 썼습니다.
-        인스타그램 댓글에 자동으로 보낸 DM은 <strong>약 4만 3천 건</strong>이었습니다.
+        <time dateTime="2026-12-21">2026년 12월 21일</time> 집계 기준, 월간 활성 크리에이터는 <strong>6,136명</strong>입니다.
+        최근 30일간 인스타그램 댓글에 자동으로 보낸 DM은 <strong>76,288건</strong>입니다.
       </p>
       <div className="mt-7 grid items-center gap-x-10 gap-y-6 sm:grid-cols-[auto_1fr] sm:gap-x-12">
         <figure className="justify-self-center">
           <video
-            aria-label="포크레터 댓글 자동 DM 소개 릴스"
+            aria-label="포크레터 광고주 캠페인 마케팅 릴스"
             className="w-48 rounded-xl bg-neutral-900 sm:w-52"
             controls
             playsInline
             preload="none"
-            poster="/work/forcletter/reel-poster.webp"
+            poster="/work/forcletter/reel-adam-campaign.jpg"
             width={1080}
             height={1920}
           >
-            <source src="/work/forcletter/reel-auto-dm.mp4" type="video/mp4" />
-            <a href="/work/forcletter/reel-auto-dm.mp4">제품 데모 영상 열기</a>
+            <source src="/work/forcletter/reel-adam-campaign.mp4" type="video/mp4" />
+            <a href="/work/forcletter/reel-adam-campaign.mp4">마케팅 릴스 영상 열기</a>
           </video>
-          <figcaption className="mt-3 text-center text-[13px] text-neutral-600">댓글 자동 DM 릴스 · 17초 · 자막·무음</figcaption>
+          <figcaption className="mt-3 text-center text-[13px] text-neutral-600">실제 광고 집행 소재 · Adam 내레이션 · 17초</figcaption>
         </figure>
         <ul className="product-stories space-y-6">
           {productCases.map(({ href, topic, title, body }) => (

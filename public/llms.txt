@@ -101,7 +101,7 @@
 - 이정표 · 결제 승인 전 복구 기록을 남기고 승인·취소 상태를 대조하는 샌드박스 결제 복구. https://todari.dev/work/jeongpyo#payment-reconciliation
 
 - AiBright·CMS case study: https://todari.dev/work/geo-seo-automation — AI 검색 관측·개선 액션, 미디어 CMS의 생성·독립 검수·조건부 발행, 고객 사이트 CMS의 초안·할 일 연동. 고객 CMS의 2026-11-05 배포 성공 확인. 공개 URL 규칙 설정은 구현됐으나 완료 콜백의 실제 URL 전달·실반영·검색 효과는 후속 검증.
-- Forcletter case study: https://todari.dev/work/forcletter — 1인 담당 범위, 2026-11-05 공개 가입 계정 13,847+(탈퇴 제외, MAU·유료 고객 아님), 11/4 병합된 리포트·앱 웹 호환. 10/12 내부 운영 수치는 별도 과거 기록.
+- Forcletter case study: https://todari.dev/work/forcletter — 1인 담당 범위, 2026-12-21 운영 집계 기준 누적 가입 계정 19,000개 이상(탈퇴 제외), 월간 활성 크리에이터 6,136명, 최근 30일 자동 DM 발송 성공 76,288건. 12월 16일 실제 광고에 집행한 Adam 내레이션 릴스 소개.
 - 연도별 개발 기록 · 2022년 Go 이미지 제작 도구, 2023년 HGT 채팅 시제품, 2024년 행동대장 원팀부터 현재까지. https://todari.dev/works#history
 - 행동대장 · haengdong-design 패키지의 발행 108회, 로컬 연결 시제품과 앱 내부 통합 결정. https://todari.dev/work/haengdong#design-package-release-coupling
 - 메트로놈들 · 2025년 Go 서버와 재생 중 박의 위치를 보존하도록 고친 2026년 구현. https://todari.dev/work/metronomdeul#live-tempo-phase

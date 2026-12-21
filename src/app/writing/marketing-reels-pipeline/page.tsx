@@ -42,10 +42,10 @@ export default function MarketingReelsPipelinePage() {
       <P>크리에이터 가입을 목표로 한 광고 중에서 같은 시장, 같은 지표, 같은 가입 목표 달성 여부를 가진 본선 소재끼리 비교합니다. 관찰 기간이 지난 활성 사용자가 3명 이상인 소재부터 비용을 비교합니다. 7일 뒤 다시 찾은 사람을 기준으로 순서를 바꾸려면 가입자가 각각 10명 이상이고 재방문 기록이 있는 소재가 두 편 이상이어야 합니다. 그중 한 편은 재방문자도 3명 이상이어야 합니다.</P>
       <P>다른 목표를 가진 광고에는 같은 규칙을 그대로 쓰지 않았습니다. 광고주가 소개서를 신청해도 실제 가입이 한 건도 없으면 그 소재를 다음 변형의 기준으로 쓰지 않습니다.</P>
       <Callout>위 금액과 인원은 모의 데이터입니다. 12월 21일 소재 선택 테스트 4개를 실행해, 비교 대상의 가입자가 10명에서 9명으로 줄면 재방문 기준으로 순서를 바꾸지 않는 경우 등을 확인했습니다. 이 순위가 실제 광고 효율을 높였는지는 별도로 측정해야 합니다.</Callout>
-      <P>포트폴리오에서 볼 수 있는 댓글 자동 DM 릴스는 9월 공개 제품 데모를 17초로 편집한 무음 영상입니다. 11월 제작 기록은 위에서 설명한 후속 파이프라인의 실행입니다.</P>
+      <P>12월 16일에는 광고주 웹 가입용 소재를 실제 비즈니스 웹 녹화 화면에 Adam 내레이션과 장면별 자막을 더해 제작했습니다. 캠페인 등록과 1차 선정까지의 무료 범위를 보여 주는 편과 지원자 도달 비교 편을 실제 광고에 집행했습니다. 포트폴리오에는 첫 번째 집행 소재를 담았습니다.</P>
       <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-blue-700 underline-offset-4 [&>a]:underline">
         <a href="https://docs.aws.amazon.com/step-functions/latest/dg/redrive-executions.html">설계 원리 · 완료 단계를 보존하는 워크플로 재개 ↗</a>
-        <Link href="/work/forcletter#reels">포크레터 댓글 자동 DM 릴스 보기 →</Link>
+        <Link href="/work/forcletter#reels">포크레터 실제 마케팅 릴스 보기 →</Link>
         <Link href="/writing/ad-attribution-cohort">광고 클릭과 가입을 연결한 측정 설계 →</Link>
       </div>
     </ArticleShell>
