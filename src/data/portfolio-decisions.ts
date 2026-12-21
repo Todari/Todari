@@ -1,14 +1,29 @@
 export const forcletterDesignDecisions = [
   {
-    context: "광고 단가 · 모델 평가",
-    title: "크리에이터가 적은 광고 단가로, 얼마를 제안해야 할지 알 수 있을까?",
-    choice: "크리에이터의 희망가로 학습한 모델과 실제 협상에 쓸 제안 범위를 분리했습니다. 같은 계정이 학습과 평가에 섞이지 않게 한 뒤에도, 팔로워가 많은 계정에 보여 주는 금액은 별도의 근거가 필요했습니다.",
+    context: "MySQL",
+    title: "게시물 12개를 보여 주려고 5,845행을 정렬하고 있었다",
+    articleTitle: "게시물 지표를 JSON에 담았다가 숫자 컬럼으로 옮긴 이유",
+    choice: "조회수 추이를 보여 주려면 과거 기록도 필요했습니다. 인덱스에서 게시물별 최신 시각을 찾은 뒤 유니크 키로 조인하니, 같은 조회에서 인덱스 항목 115개와 테이블 12행을 읽었습니다.",
+    slug: "snapshot-50m-rows",
+  },
+  {
+    context: "동시성 제어",
+    title: "포키가 같은 댓글에 두 번 답하지 않게 하려면",
+    articleTitle: "승인 카드가 두 장이면 같은 답장이 두 번 나갈까?",
+    choice: "AI가 제안한 답글 하나와 일괄 답글을 동시에 승인하면 전송 대상이 겹칩니다. 같은 댓글을 먼저 선점한 쪽만 보내되, 외부 API를 기다리는 동안에는 DB 잠금을 풀었습니다.",
+    slug: "poki-reply-concurrency",
+  },
+  {
+    context: "모델 평가",
+    title: "희망가를 잘 맞히면 협상 가격도 알 수 있을까?",
+    articleTitle: "크리에이터가 적은 광고 단가로, 얼마를 제안해야 할지 알 수 있을까?",
+    choice: "같은 계정이 학습과 평가에 섞이지 않게 나눴습니다. 희망가로는 계약가를 검증할 수 없어 협상 화면에 제시할 범위는 따로 설계했습니다.",
     slug: "creator-price-estimates",
   },
   {
-    context: "수집 인프라 · 장애 격리",
+    context: "인프라",
     title: "수집 워커를 분리한 뒤, 배포 순서까지 바꾼 이유",
-    choice: "5분마다 시작한 댓글 수집 한 번이 약 25분 걸리며 화면 요청과 DB 연결을 다퉜습니다. 수집을 전용 워커로 옮기자 배포 때 스케줄러가 연결할 곳이 사라졌습니다. 새 워커가 준비된 뒤에만 스케줄러를 옮기도록 순서를 바꿨습니다.",
+    choice: "5분마다 시작하는 수집에 25분이 걸리자 웹 요청과 DB 연결을 다퉜습니다. 전용 워커를 두고, 새 워커가 준비된 뒤에만 스케줄러를 옮겼습니다.",
     slug: "bluegreen-on-one-ec2",
   },
 ] as const;
@@ -34,22 +49,22 @@ export const fanTradeDecision = {
 };
 
 export const aggregationDecision = {
-  context: "AiBright · AI 검색 답변 분석",
+  context: "AiBright",
   title: "75만 건의 언급을 중복까지 보존하면서 메모리를 줄이기",
   pressure: "수집 직후 2.5GB 웹 컨테이너가 반복 재시작했고, 무거운 리포트 요청은 502로 끝났습니다. 답변을 읽을 때 같은 값의 객체를 반복해서 만들고 있었습니다.",
   choice: "계산을 한 번에 하나만 실행해도 큰 리포트 하나가 약 2GB를 썼습니다. SQL에서 같은 멘션 값에 ID를 매기고, 각 답변에는 등장한 순서대로 그 ID를 담았습니다. Node에서는 같은 값을 가리키는 자리들이 객체 하나를 공유합니다.",
   result: "한 브랜드의 30일치 집계에서 메모리 관측값이 1.97GB에서 0.59GB로 줄었습니다. 운영 데이터 대조에서 집계 수치는 같았고 동순위 상품 한 쌍의 표시 순서가 바뀌었습니다.",
   href: "/writing/geo-aggregation-memory",
-  linkLabel: "집계 구조와 검증 과정 읽기",
+  linkLabel: "집계 구조와 검증",
 };
 
 export const metronomeSyncDecision = {
-  context: "메트로놈들 · 실시간 그룹 메트로놈",
+  context: "메트로놈들",
   title: "첫 두 박 사이에만 업로드 지연이 끼어든 이유",
   choice: "시작 버튼을 누른 기기에서는 첫 박이 이미 울렸습니다. 서버가 요청을 받은 순간부터 다음 박을 세면서 업로드 시간이 첫 박 사이에 끼었습니다. 첫 박의 시각을 서버 시계로 환산해 방 전체의 기준으로 삼았습니다.",
   result: "업로드 지연을 40ms와 120ms로 준 가상 시계에서 첫 간격은 각각 539ms와 619ms였습니다. 같은 조건에서 수정 후에는 두 경우 모두 500ms로 예약됐습니다.",
   href: "/writing/metronome-clock-sync",
-  linkLabel: "수정 전후 세 가지 지연 조건 비교",
+  linkLabel: "지연 조건별 비교",
 };
 
 export const haengdongAllocationDecision = {

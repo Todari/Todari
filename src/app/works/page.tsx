@@ -75,43 +75,55 @@ export default function WorksPage() {
   const projects = Object.values(workExperiences);
   const total = projects.reduce((count, work) => count + work.length, 0);
   return (
-    <main className="mx-auto min-h-screen max-w-[74rem] px-4 pb-16 pt-10 text-[#172238] sm:px-8 sm:pt-16">
-      <header className="mb-7 border-b border-[#bfcadd] pb-5 sm:mb-8 sm:pb-6">
-        <h1 className="text-4xl font-bold leading-none tracking-[-0.045em] sm:text-5xl">프로젝트</h1>
-        <p className="mt-3 break-keep text-sm leading-relaxed text-[#49556a] sm:text-base">
-          {projects.length}개 프로젝트에서 직접 구현하고 고친 작업 {total}건입니다. 각 기록에서 당시 제약, 선택한 방법과 검증 결과를 읽을 수 있습니다.
+    <main className="portfolio-page portfolio-width min-h-screen pt-10 pb-16 sm:pt-16">
+      <header className="mb-7">
+        <h1 className="page-title">프로젝트</h1>
+        <p className="mt-3 leading-7 text-neutral-600">
+          프로젝트 {projects.length}개에서 직접 구현하고 고친 작업 {total}건을 모았습니다.
         </p>
-        <a href="#works" className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-[#2347b7] hover:underline">프로젝트 목록으로 이동 ↓</a>
+        <nav aria-label="다른 방식으로 프로젝트 보기" className="mt-2 flex flex-wrap gap-x-5">
+          <a href="#engineering" className="text-link">기술 주제별 사례</a>
+          <a href="#history" className="text-link">연도별 기록</a>
+          <Link href="/#projects" className="text-link">3D로 둘러보기</Link>
+        </nav>
       </header>
-      <section id="engineering" aria-labelledby="engineering-heading" className="mb-10 scroll-mt-6">
-        <h2 id="engineering-heading" className="text-2xl font-bold tracking-tight">기술 주제별 사례</h2>
-        <ul className="mt-3 grid gap-x-8 sm:grid-cols-2">
+      <WorkArchive />
+      <section id="engineering" aria-labelledby="engineering-heading" className="mt-20">
+        <h2 id="engineering-heading" className="section-heading">기술 주제별 사례</h2>
+        <ul className="mt-5 divide-y divide-[var(--portfolio-rule)] border-t border-[var(--portfolio-rule)]">
           {engineeringTopics.map(({ title, summary, cases }) => (
-            <li key={title} className="border-t border-[#cdd5e1] py-4">
-              <h3 className="break-keep text-lg font-bold leading-snug text-[#192d53]">{title}</h3>
-              <p className="mt-2 max-w-prose break-keep text-sm leading-6 text-slate-700">{summary}</p>
-              <ul className="mt-2">
+            <li key={title} className="py-6">
+              <h3 className="text-xl font-semibold leading-snug tracking-tight">{title}</h3>
+              <p className="mt-2 leading-7 text-neutral-600">{summary}</p>
+              <ul className="mt-2 flex flex-wrap gap-x-6">
                 {cases.map(({ href, label }) => (
-                  <li key={href}><Link href={href} className="inline-flex min-h-11 items-center gap-1 rounded-sm text-sm font-semibold text-[#2347b7] underline-offset-4 hover:underline focus-visible:outline-2">{label} <span aria-hidden="true">›</span></Link></li>
+                  <li key={href}><Link href={href} className="text-link">{label}</Link></li>
                 ))}
               </ul>
             </li>
           ))}
         </ul>
       </section>
-      <section id="history" aria-labelledby="history-heading" className="mb-10 scroll-mt-6">
-        <h2 id="history-heading" className="text-2xl font-bold tracking-tight">연도별 개발 기록</h2>
-        <ol className="mt-3 grid gap-x-8 sm:grid-cols-2">
+      <section id="history" aria-labelledby="history-heading" className="mt-16">
+        <h2 id="history-heading" className="section-heading">연도별 개발 기록</h2>
+        <ol className="stories mt-5 border-t border-[var(--portfolio-rule)]">
           {history.map(({ date, project, title, detail, href }) => (
-            <li key={date} className="border-t border-[#cdd5e1] py-4">
-              <p className="text-xs font-semibold text-slate-600"><time dateTime={date}>{date.replace("-", ".")}</time> · {project}</p>
-              <Link href={href} className="mt-1.5 block w-fit break-keep rounded-sm text-lg font-bold leading-snug text-[#192d53] underline-offset-4 hover:underline focus-visible:outline-2">{title} <span aria-hidden="true">{href.startsWith("/") ? "›" : "↗"}</span></Link>
-              <p className="mt-1.5 max-w-prose break-keep text-sm leading-6 text-slate-700">{detail}</p>
+            <li key={date}>
+              <Link href={href}>
+                <time dateTime={date} className="story-topic tabular-nums">{date.replace("-", ".")}</time>
+                <div>
+                  <h3>{project} · {title}{!href.startsWith("/") && <span aria-hidden="true"> ↗</span>}</h3>
+                  <p>{detail}</p>
+                </div>
+              </Link>
             </li>
           ))}
         </ol>
       </section>
-      <WorkArchive />
+      <footer className="mt-10 flex flex-wrap justify-between gap-x-4 border-t border-[var(--portfolio-rule)] pt-6">
+        <Link href="/" className="portfolio-link">← 포트폴리오 홈</Link>
+        <a href="mailto:hello@todari.dev" className="text-link">hello@todari.dev ↗</a>
+      </footer>
     </main>
   );
 }

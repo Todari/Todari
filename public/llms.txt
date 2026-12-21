@@ -1,9 +1,9 @@
 # Todari
 
-토다리(Todari)는 크리에이터 데이터와 AI 분석 서비스를 개발·운영하는 프로덕트 엔지니어입니다.
+토다리(Todari)는 링카이브의 프로덕트 엔지니어입니다. 크리에이터 서비스 포크레터의 제품 기획과 UX 디자인, 웹·앱·서버 개발, 운영, 검색 유입과 광고 실험을 맡았습니다.
 포크레터에서는 최신 누적 지표를 읽는 MySQL 쿼리를 개선했고, AiBright에서는 멘션의 순서와 횟수를 유지하면서 Node의 객체 할당을 줄였습니다. 메트로놈들에서는 가상 시계로 첫 박의 지연을 재현했고, 행동대장에서는 멤버 삭제 전후 청구 총액을 검증했습니다.
 홈의 대표 프로젝트는 포크레터, AiBright, 메트로놈들, 행동대장입니다. 대표 사례와 구현 검증에서 네 프로젝트의 판단을 소개합니다. 홈의 전체 서비스 3D 탐색과 프로젝트 목록에는 12개 서비스가 모두 있습니다.
-홈의 검색·광고 운영 사례는 포크레터에서 검색어로 개선할 글을 고르는 기준, 실제 제품 화면으로 릴스 대본을 검증하는 과정, 광고별 결제 코호트의 관찰 기간을 다룹니다. 12개 서비스의 대표 작업마다 적용한 설계 원리와 참고 문헌을 연결했습니다.
+제품과 성장 — https://todari.dev/#growth-operations — 댓글 자동 DM의 디자인과 장애 복구, SEO 자동 수정과 복원, AI 답변에서 출처와 브랜드 언급을 구별하는 GEO, 광고별 결제 비교와 릴스 제작 자동화를 다룹니다.
 프로젝트별 담당 역할과 작업 기록은 https://todari.dev/works 에서 확인할 수 있습니다.
 
 ## Services and projects
@@ -22,6 +22,8 @@
 - **LVTI** — https://lvti.my — 32개 질문으로 알아보는 16가지 연애 성격 유형 테스트.
 
 ## Writing
+
+- **승인 카드가 두 장이면 같은 답장이 두 번 나갈까?** — https://todari.dev/writing/poki-reply-concurrency — 포키의 발송 대상 선점, 외부 호출 전 잠금 해제, 응답 유실과 재전송 기준. 격리 MySQL 8.4와 모의 전송으로 검증.
 
 - **게시물 지표를 JSON에 담았다가 숫자 컬럼으로 옮긴 이유** — https://todari.dev/writing/snapshot-50m-rows — 게시물 12개의 지표 요청에서 5,845행 정렬을 인덱스 115항목과 테이블 12행 읽기로 변경한 2026년 10월 기록. 누적 행 필터와 유니크 키 조인을 가상 데이터로 검증.
 - **크리에이터가 적은 광고 단가로, 얼마를 제안해야 할지 알 수 있을까?** — 자기신고가를 추정한 모델의 평가와 실제 협상용으로 표시하는 제안 범위. https://todari.dev/writing/creator-price-estimates
@@ -61,7 +63,7 @@
 
 ## Portfolio case study and archive
 
-- 포크레터 기술 사례 · 광고 단가 모델과 수집 워커의 설계, 관련 구현과 회귀 테스트. https://todari.dev/#forcletter-engineering
+- 포크레터 기술 사례 · AI 답장 동시 승인, 광고 단가 모델과 수집 워커의 설계, 관련 구현과 회귀 테스트. https://todari.dev/#forcletter-engineering
 - 포키의 도구 호출과 대체 모델 선택. https://todari.dev/work/forcletter#poki-fallback-turn
 - 광고주의 중복 취소 요청과 크레딧 반환. https://todari.dev/work/forcletter#campaign-selection-cancellation
 - 같은 시각에 등록된 캠페인을 보존하는 커서. https://todari.dev/work/forcletter#campaign-pagination-precision

@@ -50,9 +50,8 @@
 .deck:has(.panel[data-case="geo"]:target) .selector[href="#geo-case"],
 .deck:has(.panel[data-case="metronomdeul"]:target) .selector[href="#metronomdeul-case"],
 .deck:has(.panel[data-case="haengdong"]:target) .selector[href="#haengdong-case"] {
-  color: #2347b7;
-  background: white;
-  box-shadow: 0 1px 3px rgb(15 23 42 / 13%);
+  color: #20201e;
+  box-shadow: 0 2px currentColor;
 
   .activeLabel {
     display: block;

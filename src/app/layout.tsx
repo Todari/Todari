@@ -8,9 +8,9 @@ import { services } from "@/data/services";
 const SITE_URL = "https://todari.dev";
 const SITE_NAME = "Todari";
 const DESCRIPTION =
-  "프로덕트 엔지니어 토다리의 포트폴리오. 포크레터의 지표 저장 모델, 광고 단가 평가와 수집 인프라를 설계한 과정, AiBright의 집계 메모리와 메트로놈들의 박자 동기화를 실제 구현 기록으로 설명합니다.";
+  "프로덕트 엔지니어 토다리의 포트폴리오. 포크레터의 MySQL 조회 최적화, AI 답장 중복 방지와 수집 인프라 설계부터 제품 디자인, SEO 자동화, GEO와 광고 실험까지 소개합니다.";
 const PAGE_TITLE =
-  "Todari | 프로덕트 엔지니어의 설계와 검증";
+  "토다리 Todari | 프로덕트 엔지니어 포트폴리오";
 
 // Lossless WOFF2 versions of the iOS app's Forc Sans. OFL notices are in public/fonts.
 const forcSans = localFont({
@@ -52,6 +52,8 @@ export const metadata: Metadata = {
     "핀투게더",
     "HGT",
     "프로덕트 엔지니어",
+    "포크레터",
+    "마케팅 자동화",
     "프론트엔드 개발자",
     "Product Operations",
     "Product Growth",
@@ -72,28 +74,23 @@ export const metadata: Metadata = {
   authors: [{ name: "Todari", url: SITE_URL }],
   creator: "Todari",
   publisher: "Todari",
-  alternates: { canonical: SITE_URL },
+  alternates: { canonical: "./" },
   openGraph: {
     type: "website",
     locale: "ko_KR",
-    url: SITE_URL,
+    url: "./",
     siteName: SITE_NAME,
-    title: PAGE_TITLE,
-    description: DESCRIPTION,
     images: [
       {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "토다리 · 포크레터 게시물 12개의 최신 지표를 위해 5,845행을 읽던 쿼리",
+        alt: "프로덕트 엔지니어 토다리와 포크레터, 메트로놈들, 우수타",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: PAGE_TITLE,
-    description: DESCRIPTION,
-    images: ["/og.png"],
   },
   robots: {
     index: true,
@@ -109,7 +106,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f8fafc",
+  themeColor: "#fcfbf9",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -209,8 +206,8 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        {children}
         <PortfolioNavigation />
+        {children}
         {process.env.NEXT_PUBLIC_GA_ID && (
           <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
         )}

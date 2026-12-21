@@ -2,9 +2,6 @@ import Link from "next/link";
 import { workExperiences } from "@/data/work-experiences";
 import styles from "./SelectedWork.module.css";
 
-const cardClass = "min-w-0 rounded-[22px] border border-slate-900/5 bg-white/95 p-[18px] shadow-[0_3px_18px_#0f172a08] sm:p-6";
-const evidenceLink = "inline-flex min-h-11 w-fit items-center gap-1 rounded-sm text-sm font-semibold text-[#2347b7] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4";
-
 const reports = [
   {
     project: "forcletter",
@@ -13,8 +10,8 @@ const reports = [
     label: "포크레터 · AI 에이전트 실행",
     date: "2026-10-02",
     dateLabel: "CI 검증",
-    sourceLabel: "비공개 PR #1094 검증 기록",
-    detail: "/work/forcletter#poki-action-execution",
+    sourceLabel: "실행과 기록의 경계",
+    detail: "/writing/poki-reply-concurrency",
     evidenceTitle: "회귀 테스트",
     summary: "포키가 작업을 적용한 뒤 완료 기록만 실패하면 같은 카드가 다시 실행될 수 있었습니다. 실행 선점을 유지하고 결과 저장만 재시도하도록 했습니다.",
     steps: [
@@ -80,18 +77,14 @@ const reports = [
   },
 ] as const;
 
-function Chevron() {
-  return <span aria-hidden="true" className="text-base leading-none">›</span>;
-}
-
 export default function SelectedWork() {
   return (
-    <section id="selected-work" tabIndex={-1} aria-labelledby="selected-heading" className={`${styles.deck} mx-auto max-w-4xl scroll-mt-4 px-4 text-slate-900 outline-none sm:px-6`}>
-      <h2 id="selected-heading" className="mt-7 text-[22px] font-bold tracking-tight sm:mt-10 sm:text-[26px]">구현과 회귀 테스트</h2>
-      <nav aria-label="대표 사례 선택" className="py-2">
-        <div className="grid grid-cols-4 gap-0.5 rounded-2xl bg-slate-900/8 p-1 backdrop-blur-md">
+    <section id="selected-work" tabIndex={-1} aria-labelledby="selected-heading" className={`${styles.deck} mt-16 sm:mt-24 outline-none`}>
+      <h2 id="selected-heading" className="section-heading mb-4">구현과 회귀 테스트</h2>
+      <nav aria-label="대표 사례 선택" className="border-b border-[var(--portfolio-rule)]">
+        <div className="flex justify-between gap-1 sm:justify-start sm:gap-8">
           {reports.map(({ id, name }) => (
-            <a key={id} href={`#${id}`} aria-controls={id} className={`${styles.selector} flex min-h-11 min-w-0 items-center justify-center rounded-xl px-1 text-center text-[13px] font-semibold text-slate-700 hover:bg-white/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2347b7] sm:text-sm`}>
+            <a key={id} href={`#${id}`} aria-controls={id} className={`${styles.selector} flex min-h-11 items-center text-[13px] font-medium text-neutral-600 hover:text-black sm:text-base`}>
               {name}
               <span className={`${styles.activeLabel} sr-only`}> · 선택됨</span>
             </a>
@@ -103,58 +96,53 @@ export default function SelectedWork() {
         {reports.map(({ id, project, label, date, dateLabel, sourceLabel, detail, evidenceTitle, summary, steps, verification }) => {
           const [experience] = workExperiences[project];
           const [primary] = experience.sources;
-          const [first, second, outcome] = steps;
 
           return (
-            <article id={id} key={id} data-case={project} tabIndex={-1} aria-labelledby={`${id}-heading`} className={`${styles.panel} ${cardClass} scroll-mt-20 outline-none`}>
+            <article id={id} key={id} data-case={project} tabIndex={-1} aria-labelledby={`${id}-heading`} className={`${styles.panel} min-w-0 scroll-mt-20 pt-6 outline-none`}>
               <div>
-                <p className="text-xs font-semibold text-[#2347b7]">{label}</p>
-                <h3 id={`${id}-heading`} className="mt-2 break-keep text-[23px] leading-tight font-bold tracking-tight sm:text-[27px]">{experience.title}</h3>
+                <p className="story-topic">{label}</p>
+                <h3 id={`${id}-heading`} className="mt-2 break-keep text-lg leading-snug font-semibold tracking-tight sm:text-xl">{experience.title}</h3>
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-x-4">
                 <div className="flex flex-wrap gap-x-4">
                   {primary.href.startsWith("/") ? (
-                    <Link href={primary.href} className={evidenceLink}>{sourceLabel} <Chevron /></Link>
+                    <Link href={primary.href} className="text-link">{sourceLabel}</Link>
                   ) : (
-                    <a href={primary.href} className={evidenceLink}>{sourceLabel} <span aria-hidden="true">↗</span></a>
+                    <a href={primary.href} className="text-link">{sourceLabel} <span aria-hidden="true">↗</span></a>
                   )}
-                  {primary.href !== detail && <Link href={detail} className={evidenceLink}>프로젝트 사례 <Chevron /></Link>}
+                  {primary.href !== detail && <Link href={detail} className="text-link">{project === "forcletter" ? "답장 동시 승인 테스트" : "프로젝트 사례"}</Link>}
                 </div>
-                <p className="pb-2 text-xs text-slate-600 sm:pb-0"><time dateTime={date}>{date.replaceAll("-", ".")}</time> {dateLabel} · Todari 작성</p>
+                <p className="pb-2 text-xs text-neutral-600 sm:pb-0"><time dateTime={date}>{date.replaceAll("-", ".")}</time> {dateLabel}</p>
               </div>
 
-              <p className="max-w-[66ch] break-keep text-sm leading-6 text-slate-700 sm:text-[15px]">{summary}</p>
+              <p className="break-keep text-base leading-7 text-neutral-700">{summary}</p>
 
-              <figure className="mt-4">
-                <figcaption className="mb-2 text-xs font-semibold text-slate-600">{evidenceTitle}</figcaption>
-                <ol role="list" className="grid gap-2 sm:grid-cols-[1fr_1fr_1.2fr]">
-                  {[first, second].map(({ label, value }) => (
-                    <li key={label} className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-baseline gap-x-2 rounded-xl bg-slate-100/85 px-3 py-2.5 text-[13px] leading-5 sm:block sm:px-4 sm:py-3">
-                      <span className="font-semibold text-slate-600">{label}</span>
-                      <span className="block break-keep text-slate-800 sm:mt-1">{value}</span>
+              <figure className="mt-6">
+                <figcaption className="mb-2 text-sm font-medium text-neutral-600">{evidenceTitle}</figcaption>
+                <ol role="list" className="divide-y divide-[var(--portfolio-rule)] border-y border-[var(--portfolio-rule)]">
+                  {steps.map(({ label, value }) => (
+                    <li key={label} className="grid grid-cols-[28%_1fr] gap-x-3 py-3 text-sm leading-relaxed last:font-semibold sm:grid-cols-[9rem_1fr]">
+                      <span className="text-neutral-600">{label}</span>
+                      <span>{value}</span>
                     </li>
                   ))}
-                  <li className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-baseline gap-x-2 rounded-xl bg-[#e9f1ff] px-3 py-2.5 text-[13px] leading-5 text-[#163c91] sm:block sm:px-4 sm:py-3">
-                    <span className="font-semibold">{outcome.label}</span>
-                    <strong className="block break-keep font-bold sm:mt-1">{outcome.value}</strong>
-                  </li>
                 </ol>
               </figure>
 
-              <dl className="mt-3 grid gap-1 sm:grid-cols-[4rem_minmax(0,1fr)] sm:gap-3">
-                <dt className="text-[13px] leading-[22px] font-bold">검증 범위</dt>
-                <dd className="max-w-[72ch] break-keep text-[13px] leading-[22px] text-slate-700">{verification}</dd>
+              <dl className="mt-4 grid gap-1 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-3">
+                <dt className="text-sm leading-6 font-bold">검증 범위</dt>
+                <dd className="break-keep text-sm leading-6 text-neutral-700">{verification}</dd>
               </dl>
             </article>
           );
         })}
       </div>
 
-      <details className="group mt-3 rounded-2xl border border-slate-900/5 bg-white/95 px-[18px] sm:px-6">
-        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-sm text-sm font-semibold text-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2347b7] [&::-webkit-details-marker]:hidden">
+      <details className="group mt-5 border-y border-[var(--portfolio-rule)]">
+        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-sm text-sm font-semibold text-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 [&::-webkit-details-marker]:hidden">
           판단과 출처
-          <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="size-4 text-[#2347b7] group-open:rotate-180">
+          <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="size-4 text-neutral-600 group-open:rotate-180">
             <path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </summary>
@@ -165,22 +153,22 @@ export default function SelectedWork() {
 
             return (
               <section key={project} data-case={project} aria-label={`${label}의 판단과 출처`} className={styles.sourcePanel}>
-                <dl className="divide-y divide-slate-900/8 border-t border-slate-900/8">
+                <dl className="divide-y divide-neutral-900/8 border-t border-neutral-900/8">
                   <div className="grid gap-1 py-3 sm:grid-cols-[4rem_minmax(0,1fr)] sm:gap-3">
                     <dt className="text-sm font-bold">문제</dt>
-                    <dd className="break-keep text-sm leading-6 text-slate-700">{experience.problem}</dd>
+                    <dd className="break-keep text-sm leading-6 text-neutral-700">{experience.problem}</dd>
                   </div>
                   <div className="grid gap-1 py-3 sm:grid-cols-[4rem_minmax(0,1fr)] sm:gap-3">
                     <dt className="text-sm font-bold">판단</dt>
-                    <dd className="break-keep text-sm leading-6 text-slate-700">{experience.change}</dd>
+                    <dd className="break-keep text-sm leading-6 text-neutral-700">{experience.change}</dd>
                   </div>
                 </dl>
                 {sources.length > 0 && (
-                  <div className="flex flex-wrap gap-x-5 border-t border-slate-900/8 pb-2">
+                  <div className="flex flex-wrap gap-x-5 border-t border-neutral-900/8 pb-2">
                     {sources.map(({ label, href }) => href.startsWith("/") ? (
-                      <Link key={href} href={href} className={evidenceLink}>{label} <Chevron /></Link>
+                      <Link key={href} href={href} className="text-link">{label}</Link>
                     ) : (
-                      <a key={href} href={href} className={evidenceLink}>{label} <span aria-hidden="true">↗</span></a>
+                      <a key={href} href={href} className="text-link">{label} <span aria-hidden="true">↗</span></a>
                     ))}
                   </div>
                 )}
@@ -190,8 +178,9 @@ export default function SelectedWork() {
         </div>
       </details>
 
-      <div className="mt-1 flex justify-end">
-        <Link href="/works" className={evidenceLink}>전체 작업 보기 <Chevron /></Link>
+      <div className="mt-2 flex flex-wrap justify-end gap-x-6">
+        <Link href="/works#history" className="text-link">2022–2026 개발 기록</Link>
+        <Link href="/works" className="text-link">전체 작업 보기</Link>
       </div>
     </section>
   );

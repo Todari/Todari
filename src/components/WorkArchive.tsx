@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import { getProjectHighlight } from "@/data/project-highlights";
 import { services, type Service } from "@/data/services";
 import { workExperiences } from "@/data/work-experiences";
@@ -14,11 +13,10 @@ function WorkCard({ service }: { service: Service }) {
   const source = pullRequest ?? featured.sources[0];
 
   return (
-    <article className={styles.card} aria-labelledby={`work-${service.id}`}>
+    <article className={styles.project} aria-labelledby={`work-${service.id}`}>
       <div className={styles.identity}>
         <Image
           className={styles.model}
-          style={{ "--project-color": service.color } as CSSProperties}
           src={`/work/models/${service.id}.webp`}
           alt=""
           width={160}
@@ -27,19 +25,19 @@ function WorkCard({ service }: { service: Service }) {
         />
         <div>
           <h3 id={`work-${service.id}`} className={styles.title}>
-            <Link href={service.caseStudy}>{service.title}</Link>
+            <Link href={service.caseStudy}>{service.id === "forcletter" ? "포크레터" : service.title}</Link>
           </h3>
           <p className={styles.subtitle}>{service.subtitle}</p>
         </div>
       </div>
 
-      <div className={styles.featured}>
+      <div>
         <h4 className={styles.caseTitle}>
           <Link href={`${service.caseStudy}#${featured.id}`}>{featured.title}</Link>
         </h4>
         <p className={styles.proof}>{proof}</p>
         {related && (
-          <Link className="mt-1 inline-flex w-fit items-baseline gap-1 py-2 text-sm font-semibold text-[#2347b7]" href={`${service.caseStudy}#${related.id}`}>
+          <Link className="text-link gap-1" href={`${service.caseStudy}#${related.id}`}>
             {related.title} <span aria-hidden="true">›</span>
           </Link>
         )}
@@ -69,15 +67,9 @@ function WorkCard({ service }: { service: Service }) {
 export default function WorkArchive() {
   return (
     <section id="works" aria-labelledby="works-heading" className="scroll-mt-6">
-      <h2 id="works-heading" className="mb-3 text-2xl font-bold tracking-tight">프로젝트 목록</h2>
-      <div className={styles.grid}>
+      <h2 id="works-heading" className="sr-only">프로젝트 목록</h2>
+      <div className={styles.list}>
         {services.map((service) => <WorkCard key={service.id} service={service} />)}
-      </div>
-      <div className={styles.footer}>
-        <a href="mailto:hello@todari.dev?subject=Todari를%20보고%20연락드립니다">
-          이메일 보내기 <span aria-hidden="true">↗</span>
-        </a>
-        <Link href="/">포트폴리오 홈 <span aria-hidden="true">→</span></Link>
       </div>
     </section>
   );

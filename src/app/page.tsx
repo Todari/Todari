@@ -1,50 +1,79 @@
 import Image from "next/image";
 import Link from "next/link";
 import MakerProfile, { ForcletterOperations } from "@/components/MakerProfile";
-import PortfolioDecisions from "@/components/PortfolioDecisions";
+import PortfolioDecisions, { OtherDecisions } from "@/components/PortfolioDecisions";
 import SelectedWork from "@/components/SelectedWork";
 import SpaceJourneyWrapper from "@/components/SpaceJourneyWrapper";
+import { services } from "@/data/services";
+import styles from "./page.module.css";
+
+function Desk() {
+  return (
+    <nav aria-label="토다리의 작업" className={styles.desk}>
+      <a href="#about">
+        <span className={styles.photo}>
+          <Image src="/work/home/todari.jpg" width={460} height={460} alt="" loading="eager" unoptimized />
+          <svg aria-hidden="true" viewBox="0 0 49 32" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="3">
+            <path d="M17 7l-1 5m13-6-1 5M6 15c5 17 30 15 37-5" />
+          </svg>
+        </span>
+        <span className={styles.caption}>토다리 소개</span>
+      </a>
+      <Link href="/work/forcletter">
+        <Image className={styles.poki} src="/work/home/poki.webp" width={720} height={621} loading="eager" unoptimized alt="" />
+        <span className={styles.caption}>포크레터</span>
+      </Link>
+      <Link href="/work/metronomdeul">
+        <Image className={styles.metro} src="/work/home/metronome.svg" alt="" width={310} height={360} unoptimized loading="eager" />
+        <span className={styles.caption}>메트로놈들</span>
+      </Link>
+      <a href="#woosuta">
+        <span aria-hidden="true" className={styles.album}>
+          <span className={styles.vinyl} />
+          <span className={styles.sleeve}>
+            <span>우수타</span>
+            <svg viewBox="0 0 170 97" fill="currentColor">
+              <path d="M79 4C41-8 5 5 4 32 3 52 22 64 44 65l-6 19 26-20c22-3 36-14 36-32C100 18 93 10 79 4Z"/>
+              <path d="M147 28C111 11 70 25 68 54c-1 18 16 32 44 33l26 9-7-11c21-3 34-14 35-28 0-12-7-23-19-29Z" fill="#1b1a17"/>
+              <path d="m42 26-2 10m17-11-2 10" stroke="#1b1a17" strokeWidth="6" strokeLinecap="round"/>
+              <path d="m109 47 1 10m14-11 1 10" stroke="currentColor" strokeWidth="6" strokeLinecap="round"/>
+            </svg>
+            <small>우리끼리 수다 타임</small>
+          </span>
+        </span>
+        <span className={styles.caption}>우수타 팟캐스트</span>
+      </a>
+    </nav>
+  );
+}
 
 export default function Home() {
   return (
-    <main id="main-content" tabIndex={-1} className="text-slate-900 outline-none">
-      <a href="#decisions" className="fixed -top-24 left-4 z-50 rounded-xl bg-blue-700 px-5 py-3 font-semibold text-white focus:top-3">
+    <main id="main-content" tabIndex={-1} className="portfolio-page portfolio-width outline-none">
+      <a href="#decisions" className="fixed -top-24 left-4 z-50 bg-neutral-900 px-5 py-3 font-semibold text-white focus:top-3">
         대표 사례로 바로 가기
       </a>
-      <header className="mx-auto max-w-4xl px-4 pt-5 sm:px-6 sm:pt-9">
-        <div className="flex items-center gap-3.5 sm:gap-4">
-          <a href="#about" aria-label="토다리 프로필" title="토다리 프로필" className="grid size-14 shrink-0 place-items-center rounded-full bg-white/75 shadow-[0_1px_5px_#0f172a12] hover:bg-white sm:size-[68px]">
-            <Image src="/work/home/todari.jpg" width={60} height={60} alt="" className="size-12 rounded-full object-cover sm:size-[60px]" />
-          </a>
-          <div>
-            <h1 className="text-[30px] leading-none font-bold tracking-tight sm:text-[38px]">토다리</h1>
-            <p className="mt-1.5 text-sm font-semibold text-slate-600 sm:text-base">링카이브 프로덕트 엔지니어</p>
-          </div>
-          <a href="#projects" aria-label="전체 서비스 3D 탐색" title="전체 서비스 3D 탐색" className="ml-auto grid size-11 shrink-0 place-items-center rounded-full bg-white/65 text-slate-800 shadow-[0_1px_5px_#0f172a12] hover:bg-white">
-            <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinejoin="round">
-              <path d="M12 2.3 21 7.4v9.2l-9 5.1-9-5.1V7.4zM3.4 7.6 12 12.4l8.6-4.8M12 12.4v9M7.5 4.8l9 5" />
-            </svg>
-          </a>
+      <header className={styles.intro}>
+        <div>
+          <h1>프로덕트 엔지니어 토다리입니다.</h1>
+          <p>
+            기획과 디자인으로 일을 시작해 지금은 크리에이터를 위한 <Link href="/work/forcletter">포크레터</Link>를 만들고 있습니다.
+            웹과 앱을 혼자 개발하면서 <a href="#decisions">쿼리 실행 계획을 뜯어보고</a>, <a href="#growth-operations">광고 릴스도 직접 만듭니다</a>.
+          </p>
         </div>
-        <p className="mt-3 max-w-2xl break-keep text-sm leading-6 text-slate-700 sm:text-[15px]">
-          포크레터에서 크리에이터의 채널 분석, AI 매니저 포키, 광고주 캠페인과 모바일 앱을 개발하고 운영합니다. AiBright에서는 AI 검색 리포트의 집계 비용을 줄이고, 최적화 전후에도 같은 결과가 나오는지 검증했습니다.
-        </p>
-        <div className="flex flex-wrap items-center gap-x-6">
-          <Link href="/works#engineering" className="inline-flex min-h-11 items-center rounded-sm text-sm font-semibold text-[#2347b7] underline-offset-4 hover:underline focus-visible:outline-2">기술 주제별 사례 <span className="ml-1" aria-hidden="true">›</span></Link>
-          <Link href="/writing" className="inline-flex min-h-11 items-center rounded-sm text-sm font-semibold text-[#2347b7] underline-offset-4 hover:underline focus-visible:outline-2">기술 글 모아보기 <span className="ml-1" aria-hidden="true">›</span></Link>
-          <Link href="/works#history" className="inline-flex min-h-11 items-center rounded-sm text-sm font-semibold text-[#2347b7] underline-offset-4 hover:underline focus-visible:outline-2">2022–2026 개발 기록 <span className="ml-1" aria-hidden="true">›</span></Link>
-        </div>
+        <Desk />
       </header>
       <PortfolioDecisions />
+      <ForcletterOperations />
+      <OtherDecisions />
       <SelectedWork />
-      <section id="projects" aria-labelledby="projects-heading" className="scroll-mt-4 pt-6 sm:pt-9">
-        <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-x-4 px-4 pb-1 sm:px-6">
-          <h2 id="projects-heading" className="text-[22px] font-bold tracking-tight sm:text-[26px]">전체 서비스</h2>
-          <Link href="/works" className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-[#2347b7] underline-offset-4 hover:underline">목록으로 보기 <span aria-hidden="true">›</span></Link>
+      <section id="projects" aria-labelledby="projects-heading" className="mt-16 sm:mt-24">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-x-3">
+          <h2 id="projects-heading" className="section-heading">만든 서비스 {services.length}개</h2>
+          <Link href="/works#works" className="portfolio-link">목록으로 보기 <span aria-hidden="true">→</span></Link>
         </div>
         <SpaceJourneyWrapper />
       </section>
-      <ForcletterOperations />
       <MakerProfile />
     </main>
   );
