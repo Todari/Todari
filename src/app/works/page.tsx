@@ -11,11 +11,22 @@ export const metadata: Metadata = {
 
 const engineeringTopics = [
   {
+    title: "화면을 오갈 때 보던 자리를 어떻게 지킬까?",
+    summary: "포크레터 앱은 탭을 옮길 때마다 웹 문서를 새로 열어 스크롤과 입력 상태를 잃었습니다. 문서를 유지하고, 저장한 조회 결과를 되살린 뒤에 첫 요청을 보내고, 겹쳐 띄운 창은 맨 위부터 하나씩 닫히게 했습니다. 행동대장에서는 서버 응답을 화면 상태에 복사하던 구조를 걷어 냈습니다.",
+    cases: [
+      { label: "포크레터 · 탭을 옮겨도 유지하는 웹 문서", href: "/writing/app-tab-document" },
+      { label: "포크레터 · 복원이 끝난 뒤에 보내는 첫 조회", href: "/work/forcletter#query-cache-restore" },
+      { label: "포크레터 · 겹친 창의 뒤로 가기", href: "/work/forcletter#drawer-history-stack" },
+      { label: "행동대장 · 서버 상태와 화면 상태의 분리", href: "/work/haengdong#server-state-separation" },
+    ],
+  },
+  {
     title: "대시보드는 언제 이전 통계를 보여줘도 되는가?",
-    summary: "포크레터에서는 배포로 서버가 교체될 때마다 통계를 다시 계산했습니다. AiBright에서는 수집 결과가 새로 공개될 때마다 탭이 느려졌습니다. 두 서비스 모두 이전 값을 먼저 보여주되, AiBright에서는 측정 설정이 바뀌면 같은 화면도 새로 계산합니다.",
+    summary: "포크레터에서는 배포로 서버가 교체될 때마다 통계를 다시 계산했습니다. AiBright에서는 수집 결과가 새로 공개될 때마다 탭이 느려졌습니다. 두 서비스 모두 이전 값을 먼저 보여주되, AiBright에서는 측정 설정이 바뀌면 같은 화면도 새로 계산합니다. 추천 카드는 사용자가 액션 상태를 바꾸는 즉시 다시 계산합니다.",
     cases: [
       { label: "포크레터 · Redis 보관 기한과 SQL 실행 한도", href: "/work/forcletter#admin-stats-cache" },
       { label: "AiBright · 화면의 캐시 키와 데이터 버전", href: "/work/geo-seo-automation#dashboard-publication-cache" },
+      { label: "AiBright · 추천 카드의 계산을 다시 쓰는 조건", href: "/writing/plan-card-event-loop" },
     ],
   },
   {
@@ -69,6 +80,7 @@ const history = [
   { date: "2025-11", project: "포크레터", title: "가입을 마친 사용자도 Instagram 연결부터 이어갈 수 있게", detail: "카카오 로그인과 Instagram 연결을 각각 추적했습니다. 다시 방문하면 마지막으로 마친 단계에 맞춰 연결 안내나 대시보드로 돌아갑니다.", href: "/work/forcletter#first-instagram-onboarding" },
   { date: "2026-01", project: "포크레터", title: "피드와 릴스의 원고료를 각각 어디까지 추정할 수 있을까?", detail: "운영자 화면에서 모델별 추정값을 비교했습니다. 사용자가 적은 가격에는 희망가도 섞일 수 있어 실제 계약가 예측 정확도로 공표할 근거는 부족했습니다.", href: "/work/forcletter#creator-ad-price-model" },
   { date: "2026-06", project: "AiBright", title: "경쟁사와 같은 시점의 검색 결과에서 노출을 비교", detail: "한 번 조회한 결과에서 도메인별 순위를 계산했습니다. 이후 AI 검색으로 확장하면서 후보에는 올랐지만 답변에 인용되지 않은 출처까지 구분했습니다.", href: "/work/geo-seo-automation#serp-shared-observation" },
+  { date: "2026-11", project: "포크레터", title: "많이 쓰는 화면부터 SwiftUI로", detail: "이용 시간이 몰린 두 화면에서 시작해 화면 44개를 옮겼습니다. 네이티브 화면이 없는 주소는 기존 웹 화면이 열리고, 문제가 생기면 서버 설정으로 웹에 되돌립니다.", href: "/work/forcletter#native-screen-rollout" },
 ];
 
 export default function WorksPage() {

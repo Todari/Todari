@@ -1,5 +1,11 @@
 export const forcletterDesignDecisions = [
   {
+    context: "iOS 앱",
+    title: "탭을 옮길 때마다 앱이 웹 문서를 새로 열고 있었다",
+    choice: "Safari에서는 탭을 오가도 문서가 그대로였지만 앱에서는 매번 새로 열렸습니다. 문서는 두고 방문 기록만 남기게 바꿔, 탭을 왕복할 때 새로 열리는 문서를 2회에서 0회로 줄였습니다.",
+    slug: "app-tab-document",
+  },
+  {
     context: "MySQL",
     title: "게시물 12개를 보여 주려고 5,845행을 정렬하고 있었다",
     articleTitle: "게시물 지표를 JSON에 담았다가 숫자 컬럼으로 옮긴 이유",

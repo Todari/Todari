@@ -7,8 +7,12 @@ export type DesignReasoning = {
   reference: { label: string; href: string };
 };
 
+// 사례가 많은 프로젝트는 이 순서대로 분야를 나눠 보여 준다.
+export const experienceAreas = ["화면과 앱", "캠페인과 결제", "AI 매니저와 자동 DM", "데이터와 운영"] as const;
+
 export type WorkExperience = {
   id: string;
+  area?: (typeof experienceAreas)[number];
   category: string;
   title: string;
   problem: string;
@@ -94,6 +98,37 @@ export const workExperiences = {
         { label: "#892 · 차등 정산 내역 조회 이슈", href: "https://github.com/woowacourse-teams/2024-haeng-dong/issues/892" },
         { label: "구현 · 읽기 전용 상세 화면", href: "https://github.com/woowacourse-teams/2024-haeng-dong/blob/8bbaa37918cc5bc8bbb59ce5b90ce947d3e88ded/client/src/pages/event/%5BeventId%5D/home/bill-detail/BillDetailPage.tsx#L16-L49" },
         { label: "구현 · 선택한 탭 복원", href: "https://github.com/woowacourse-teams/2024-haeng-dong/blob/8bbaa37918cc5bc8bbb59ce5b90ce947d3e88ded/client/src/components/Design/components/Tabs/Tabs.tsx#L17-L31" },
+      ],
+    },
+    {
+      id: "bottom-sheet-exit",
+      category: "공통 컴포넌트 · 팀 프로젝트",
+      title: "닫히는 움직임까지 보여 주는 바텀시트를 팀이 함께 쓰게",
+      problem: "처음 만든 바텀시트는 닫는 순간 DOM에서 사라져 아래로 내려가는 움직임을 보여 줄 수 없었습니다.",
+      change: "원팀 PR #198에서 열림 상태와 표시 상태를 나눴습니다. 닫을 때는 시트를 먼저 내리고 200ms 뒤에 숨깁니다. 손잡이를 끄는 동안에는 전환 효과를 꺼서 손가락을 바로 따라오게 하고, 화면 높이의 10분의 1을 넘게 끌면 닫습니다.",
+      verification: "공개된 v1.0.0 코드에서 팀원 3명이 만든 모달 7곳이 이 바텀시트를 씁니다.",
+      principle: "사라지는 움직임이 끝날 때까지 화면에 남겨 둡니다",
+      tradeoff: "닫힌 시트도 숨긴 채 문서에 남습니다. 숨긴 동안 보이지도 초점을 받지도 않지만, 시트가 많은 화면에서는 그만큼 요소가 늘어납니다.",
+      reference: { label: "MDN · 자리를 남기고 숨기는 visibility", href: "https://developer.mozilla.org/en-US/docs/Web/CSS/visibility" },
+      sources: [
+        { label: "원팀 #198 · 바텀시트의 닫힘 전환과 끌어서 닫기", href: "https://github.com/woowacourse-teams/2024-haeng-dong/pull/198" },
+        { label: "구현 · 열림과 표시 상태의 분리", href: "https://github.com/woowacourse-teams/2024-haeng-dong/blob/d577a0e18b6e9e0ae50f1f2d131c82107dcc6e2b/HDesign/src/components/BottomSheet/useBottomSheet.ts#L10-L25" },
+      ],
+    },
+    {
+      id: "server-state-separation",
+      category: "상태 관리 · 팀 프로젝트",
+      title: "서버 응답을 useState에 복사하지 않기로 했습니다",
+      problem: "API 응답을 useState에 옮기고 useEffect로 맞추다 보니, 화면에 다시 들어올 때마다 빈 목록부터 그렸습니다.",
+      change: "원팀 PR #388에서 서버 데이터는 TanStack Query에, 화면 상태는 Zustand에 맡겼습니다. 검색 결과는 상태로 두지 않고 렌더링할 때 계산합니다.",
+      verification: "팀원 세 명과 댓글 44개를 주고받은 뒤 병합했습니다. 참여자를 지운 뒤 전체 참여자 조회를 비우지 않는 실수를 동료가 찾아 병합 전에 고쳤습니다. 이후 동료의 접근성 PR #758을 리뷰하면서 화면 글자를 state와 useEffect로 모으지 말고 렌더링할 때 계산하자고 제안했습니다. 다른 동료도 같은 의견을 냈고 그대로 반영됐습니다.",
+      principle: "다른 값에서 계산할 수 있는 것은 상태로 두지 않습니다",
+      tradeoff: "캐시 관리는 라이브러리가 맡지만, 데이터를 바꾼 뒤 어떤 조회를 비울지는 직접 정해야 합니다. 병합 전에 찾은 실수도 여기서 나왔습니다.",
+      reference: { label: "React 문서 · Effect가 필요하지 않은 경우", href: "https://react.dev/learn/you-might-not-need-an-effect" },
+      sources: [
+        { label: "원팀 #388 · 서버 상태와 화면 상태 분리", href: "https://github.com/woowacourse-teams/2024-haeng-dong/pull/388" },
+        { label: "리뷰를 반영한 커밋 · 빠진 조회 갱신 추가", href: "https://github.com/woowacourse-teams/2024-haeng-dong/commit/8520c3c707c3388fe7ccaa4787c14d67e260cade" },
+        { label: "원팀 #758 · 동료의 접근성 PR과 리뷰", href: "https://github.com/woowacourse-teams/2024-haeng-dong/pull/758" },
       ],
     },
     {
@@ -222,6 +257,7 @@ export const workExperiences = {
   forcletter: [
     {
       id: "poki-confirmation",
+      area: "AI 매니저와 자동 DM",
       category: "AI 에이전트 신뢰성",
       title: "AI 작업이 성공한 뒤 결과 기록만 실패할 때 중복 실행 방지",
       problem: "포키가 승인된 작업을 적용한 뒤 완료 상태를 저장하다 실패하면, 같은 확인 카드가 다시 실행될 수 있었습니다.",
@@ -233,7 +269,134 @@ export const workExperiences = {
     },
     ...forcletterEngineeringCases,
     {
+      id: "tab-document-reuse",
+      area: "화면과 앱",
+      category: "iOS 앱 · 탭 이동",
+      title: "탭을 옮겨도 보던 화면이 남게, 웹 문서를 다시 열지 않기",
+      problem: "앱은 뒤로 밀기 기록을 남기려고 탭을 누를 때마다 웹 문서를 새로 열었습니다. SwiftUI 화면으로 바꾼 뒤에도 같은 동작이 뒤에서 이어져, 탭을 오가면 웹의 React 상태와 스크롤 위치가 사라졌습니다.",
+      change: "네이티브 탭끼리 이동할 때는 웹 문서를 그대로 두고, fragment에 탭 주소만 적어 방문 기록을 한 건 쌓습니다. 웹 편집기에서 나갈 때는 저장하지 않은 내용의 이탈 확인을 먼저 거치고, 주소가 실제로 바뀐 뒤에 네이티브 화면을 올립니다.",
+      verification: "2026년 11월 19일 로컬 모의 API로 같은 탭을 왕복했습니다. 새로 열린 문서는 iOS 26.5와 27.2 시뮬레이터에서 각각 2회에서 0회가 됐고, Safari는 전후 모두 0회였습니다. 뒤로 밀기와 앞으로 가기도 두 시뮬레이터에서 확인했습니다. 운영 환경의 프레임 시간은 재지 않았습니다.",
+      sources: [
+        { label: "기술 글 · 탭을 옮길 때마다 새로 열리던 웹 문서", href: "/writing/app-tab-document" },
+      ],
+    },
+    {
+      id: "keyboard-layout-cost",
+      area: "화면과 앱",
+      category: "앱 웹뷰 · 입력",
+      title: "키보드가 올라오는 동안 레이아웃을 다시 계산하지 않기",
+      problem: "iOS 웹뷰는 입력창에 포커스가 가면 웹 전체를 밀어 올립니다. CSS와 visualViewport만으로는 막지 못해 앱이 키보드 높이를 웹에 넘겼습니다. 처음에는 높이를 프레임마다 넘기고 웹이 그때마다 입력창의 bottom을 바꿔, 키보드가 움직이는 내내 레이아웃 계산이 반복됐습니다.",
+      change: "앱은 최종 높이를 한 번만 넘기고, 웹은 transform과 CSS 전환으로 입력창을 옮깁니다. 대화를 맨 아래로 내리는 동작도 키보드가 자리 잡은 뒤 한 번만 실행합니다. 메시지 화면에서는 입력값을 입력창이 직접 가지게 해, 글자를 칠 때마다 대화 목록 전체가 다시 렌더링되지 않게 했습니다.",
+      verification: "Playwright로는 iOS 키보드가 바꾸는 화면 영역을 재현할 수 없어 실제 기기에서 확인했습니다. 2026년 7월 6일에는 하루 동안 TestFlight 빌드를 여섯 번 다시 만들며 방식을 좁혔습니다. 프레임 시간은 재지 않았습니다.",
+      principle: "움직이는 동안에는 레이아웃을 건드리지 않는 속성만 바꿉니다",
+      tradeoff: "부모는 입력 중인 글을 모르고, 입력창이 비었는지만 전달받습니다. 전송에 실패했을 때 쓰던 글을 되돌리는 일도 입력창이 맡습니다.",
+      reference: { label: "web.dev · 합성 단계만 거치는 속성", href: "https://web.dev/articles/stick-to-compositor-only-properties-and-manage-layer-count" },
+      sources: [],
+    },
+    {
+      id: "design-rules-in-ci",
+      area: "화면과 앱",
+      category: "디자인 시스템 · PR 검사",
+      title: "이미 있는 예외는 상한으로 묶고, 새 예외는 PR에서 막기",
+      problem: "화면이 늘어나면서 공용 컴포넌트 대신 색과 글자 크기를 직접 적은 코드가 섞였습니다. 2026년 10월에는 다크 모드에서도 밝은 배경이 그대로 남는 코드가 68줄 있었습니다. 한 번에 모두 고치기 전까지는 새로 생기는 예외부터 막아야 했습니다.",
+      change: "디자인 규칙을 PR마다 스크립트로 검사합니다. 정한 색과 글자 대신 직접 쓴 스타일이나 4.5:1보다 낮은 버튼 글자 대비가 나오면 실패합니다. 바로 고치기 어려운 항목은 지금 개수를 상한으로 적어 더 늘지 않게 하고, 고칠 때마다 상한을 낮춥니다.",
+      verification: "다크 모드에 남던 밝은 배경은 68줄에서 0줄이 됐고 상한도 0으로 내렸습니다. 크리에이터 화면에 직접 적은 색상 코드는 117줄을 상한으로 두고 있습니다. 12월 28일 코드 기준으로 페이지 268개 중 251개가 공용 컴포넌트 26개를 가져다 씁니다.",
+      principle: "기존 위반의 개수를 상한으로 고정하고 점점 낮춥니다",
+      tradeoff: "문자열을 찾는 검사라 코드의 맥락은 알지 못합니다. 예외로 둘 파일은 따로 적어 관리하고, 화면이 어색하지 않은지는 직접 보고 확인합니다.",
+      reference: { label: "WCAG 2.2 · 글자와 배경의 최소 대비", href: "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" },
+      sources: [],
+    },
+    {
+      id: "instagram-login-weblink",
+      area: "화면과 앱",
+      category: "iOS · Instagram 연결",
+      title: "계정 연결 도중 Instagram 앱이 열려 404가 나던 문제",
+      problem: "iOS에서 Instagram 계정을 연결하면 마지막 동의 단계에서 Instagram 앱이 열리고 프로필을 찾을 수 없다는 화면이 나왔습니다. Instagram의 앱 연결 설정이 이 주소까지 앱으로 넘기는데, 앱에는 해당 동의 화면이 없었습니다. 서버 리다이렉트와 스크립트로 주소를 바꾸는 방법은 통하지 않았고, 새 창을 여는 방법은 iOS Safari에서만 통했습니다.",
+      change: "Instagram이 공개한 앱 연결 설정에는 주소 끝에 #weblink가 붙으면 앱으로 넘기지 않는다는 규칙이 있습니다. 연결을 시작하는 주소에 #weblink를 붙였습니다. 서버가 다른 주소로 넘겨도 브라우저가 fragment를 이어 가므로, 중간 단계를 고치지 않아도 마지막 동의 화면까지 남습니다.",
+      verification: "2026년 5월 21일 운영에 적용한 뒤 연결이 끝까지 진행되는지 확인했습니다. 실마리는 Meta 개발자 커뮤니티의 답변에서 얻었습니다.",
+      principle: "fragment는 리다이렉트를 거쳐도 이어집니다",
+      tradeoff: "Instagram이 설정을 바꾸면 통하지 않을 수 있습니다. 다른 서비스의 로그인에는 그 서비스가 공개한 규칙을 따로 확인해야 합니다.",
+      reference: { label: "RFC 9110 · 리다이렉트와 fragment", href: "https://www.rfc-editor.org/rfc/rfc9110.html#section-10.2.2" },
+      sources: [],
+    },
+    {
+      id: "function-region",
+      area: "화면과 앱",
+      category: "응답 시간 · 배포 위치",
+      title: "접속은 서울로 했는데 함수는 미국 동부에서 실행되고 있었습니다",
+      problem: "화면이 늦게 뜨는 원인을 프론트엔드 코드에서 찾기 전에 응답 헤더를 봤습니다. 접속은 서울에서 받았지만 API를 중계하는 함수는 미국 동부에서 실행되고 있었습니다. 서울의 API를 부르려고 요청이 태평양을 오갔습니다.",
+      change: "함수 실행 위치를 서울로 고정하고, 응답 헤더에서 접속 위치와 실행 위치가 모두 서울인지 확인했습니다. 랜딩 페이지는 요청을 하나씩 막아 보며 무거운 파일을 골랐습니다. 모든 화면에 실리던 화면 기록 도구는 필요할 때만 불러오고, 한글 글꼴은 쓰는 글자만 받도록 95조각으로 나눴습니다.",
+      verification: "2026년 9월 3일 비로그인 API 요청의 첫 바이트는 413ms에서 209ms로, 공개 프로필 페이지는 492ms에서 143ms로 줄었습니다. 화면 기록 도구만 막은 실험에서 랜딩 페이지의 Lighthouse 모바일 점수는 56점에서 81점이었습니다. 두 가지를 모두 고친 뒤의 점수는 기록하지 않았습니다.",
+      principle: "렌더링을 고치기 전에 첫 바이트가 오는 시간부터 잽니다",
+      tradeoff: "실행 위치를 옮겨도 로그인한 화면에는 조회 시간이 남습니다. 그 시간은 저장한 조회 결과를 먼저 보여 주는 방식으로 따로 줄였습니다.",
+      reference: { label: "Vercel · 함수 실행 리전 설정", href: "https://vercel.com/docs/functions/configuring-functions/region" },
+      sources: [],
+    },
+    {
+      id: "campaign-recruiting-model",
+      area: "캠페인과 결제",
+      category: "캠페인 · 제품 판단",
+      title: "한 명에게 보내던 광고 제안을, 여러 명을 모집하는 캠페인으로",
+      problem: "처음에는 기업이 크리에이터 한 명에게 제안을 보내는 구조를 만들었습니다. 실제 협업에서는 한 캠페인에 여러 명을 모집해 선정하고, 초안을 검수한 뒤 게시물을 확인합니다. 1:1 대화 구조에는 모집 인원과 선정이라는 개념이 없어 이 단계를 붙일 곳이 없었습니다.",
+      change: "2026년 6월 제안 기능을 고쳐 쓰는 대신 캠페인 단위로 다시 설계했습니다. 초안은 AI가 먼저 점검하고 승인은 광고주가 합니다. 8월에는 프로필 링크에 붙였던 협업 제안 양식까지 지우고 캠페인으로 합쳤습니다. 브랜드에는 이미 Instagram DM과 메일이 있어, 우리 양식을 따로 쓸 이유가 부족하다고 판단했습니다.",
+      verification: "6월 17일 스테이징에서 광고주와 크리에이터 양쪽의 여덟 단계를 끝까지 진행했습니다. 8월에는 예전 제안 경로의 코드 약 4,100줄을 지우고, 사라진 주소가 운영에서 404를 반환하는지 확인했습니다. 프로필 링크의 제안 양식은 7월에 만들어 합친 다음 날 접기로 한 기능이라, 만들기 전에 상대가 그 창구를 쓸 이유부터 묻게 됐습니다.",
+      sources: [],
+    },
+    {
+      id: "grader-check",
+      area: "AI 매니저와 자동 DM",
+      category: "AI 매니저 · 답변 평가",
+      title: "모델을 바꾸기 전에, 점수를 매기는 모델부터 확인했습니다",
+      problem: "포키의 답변 품질은 경량 모델이 매긴 점수로 보고 있었습니다. 답변을 더 좋은 모델에 맡기는 방안을 검토했지만, 운영 답변의 실패에는 모델 탓과 앞뒤 처리 탓이 섞여 있었습니다.",
+      change: "2026년 9월 운영 답변을 상위 모델로 다시 채점해 경량 모델의 점수와 비교했습니다. 상관이 0.24에 그쳐 품질을 판단하는 기준에서 뺐습니다. 급한 문제 7개 중 6개는 수집하지 못한 값을 0으로 읽거나 만들어 둔 대화 요약을 버리는 등 모델을 바꿔도 남는 문제였습니다. 그래서 모델 교체를 미루고 이 부분부터 고쳤습니다.",
+      verification: "같은 입력 35건에 대한 여러 모델의 답을 이름을 가리고 비교했습니다. 채점하는 모델이 같은 회사의 모델을 편애하는지 보려고 같은 계열의 작은 모델도 함께 넣었는데, 그 모델은 운영 모델보다 낮은 평가를 받았습니다.",
+      principle: "평가 기준이 맞는지 확인한 뒤에 모델을 비교합니다",
+      tradeoff: "상위 모델 채점은 주 1회 표본으로만 봅니다. 매일의 작은 변화는 놓칠 수 있고, 상위 모델의 점수도 정답은 아닙니다.",
+      reference: { label: "논문 · LLM을 채점자로 쓸 때의 편향과 한계", href: "https://arxiv.org/abs/2306.05685" },
+      sources: [],
+    },
+    {
+      id: "first-dm-button-experiment",
+      area: "AI 매니저와 자동 DM",
+      category: "기능 실험 · 자동 DM",
+      title: "버튼을 넣으면 본문을 더 받을까? 기준을 먼저 적고 비교했습니다",
+      problem: "팔로우를 확인하고 자료를 보내는 자동 DM에서는 첫 DM에 답해야 본문이 나갑니다. 글자로 답하는 대신 버튼을 누르게 하면 본문을 받는 사람이 늘어날 것으로 봤습니다.",
+      change: "켜기 전에 성공 기준을 적었습니다. 켠 뒤 1,000건을 넘긴 시점에, 2시간 안에 본문을 받은 비율이 5%p 이상 올라야 합니다.",
+      verification: "2026년 12월 켜기 전후 하루씩 2,455건을 비교한 차이는 −0.7%p(95% 구간 −4.3~+2.9)로 기준에 못 미쳤습니다. 첫 DM을 읽은 사람은 방식과 관계없이 대부분 본문까지 받았습니다. 사람들이 빠지는 곳은 답하는 단계가 아니라 첫 DM을 여는 단계였습니다.",
+      principle: "결과를 보기 전에 성공 기준과 표본 수를 정합니다",
+      tradeoff: "사용자를 무작위로 나누지 않고 켜기 전후를 비교했습니다. 아무것도 바꾸지 않은 날끼리도 −7.7~+7.0%p씩 차이가 나서, 좋아졌다는 증거가 없다는 데까지만 결론을 냈습니다.",
+      reference: { label: "NIST 통계 핸드북 · 두 비율의 비교", href: "https://www.itl.nist.gov/div898/handbook/prc/section3/prc33.htm" },
+      sources: [],
+    },
+    {
+      id: "insight-day-boundary",
+      area: "데이터와 운영",
+      category: "지표 정확도 · 수집",
+      title: "하루가 바뀐 뒤에 모은 값이 전날 성과로 저장되고 있었습니다",
+      problem: "Instagram 지표는 하루 동안 쌓이는 누적값입니다. 모든 계정을 순서대로 수집하는 데 88~120분이 걸려 수집 도중에 하루가 바뀌기도 했습니다. 이때 뒤쪽 계정은 새 하루의 첫 몇 분 값을 받았고, 그 작은 값이 전날 하루치로 저장됐습니다. 이를 읽은 포키는 링크 클릭이 있었던 계정에 클릭이 0회라고 답했습니다.",
+      change: "조회 구간을 수집을 시작한 시각에 고정해, 도중에 하루가 바뀌어도 같은 날의 값을 받게 했습니다. 읽을 때는 하루 안의 가장 큰 누적값을 그날 값으로 쓰고, 22시간 넘게 쌓인 날만 완료된 하루로 셉니다. 계정을 세 개씩 동시에 처리해 한 바퀴를 24분으로 줄였습니다.",
+      verification: "2026년 10월 13일 고친 뒤 첫 마감 수집에서 계정 4,316개 가운데 직전보다 누적값이 줄어든 계정은 없었습니다. 첫 수정본은 컬럼이 아닌 속성을 조회에 넣어 약 45분 동안 인사이트 조회가 실패했습니다. 모의 저장소 테스트로는 잡히지 않는 실수여서, 실제 MySQL로 실행하는 통합 테스트를 추가했습니다.",
+      principle: "값을 조회한 구간과 저장하는 날짜를 같은 기준에서 만듭니다",
+      tradeoff: "수집이 매시간 돌게 되면서 저장하는 행과 로그가 약 두 배로 늘었습니다. 계정별 진행 로그는 줄였고, 오래된 시간별 행을 정리하는 일은 그때 과제로 남겼습니다.",
+      reference: { label: "Apache Flink · 이벤트 시각과 처리 시각", href: "https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/time/" },
+      sources: [],
+    },
+    {
+      id: "dev-request-flow",
+      area: "데이터와 운영",
+      category: "개발 자동화 · Claude Code",
+      title: "메신저에 남긴 요청을 AI가 구현하고, 사람이 확인해 합치기",
+      problem: "메신저에 남긴 개발 요청을 AI에게 맡기려면 먼저 갖출 조건이 있었습니다. 모호한 요청은 되묻고, 중간에 멈춰도 이어서 작업하고, 사람이 확인하기 전에는 배포되지 않아야 했습니다.",
+      change: "메신저 요청을 GitHub 이슈로 옮기고, Claude가 별도 브랜치에서 구현해 PR을 올립니다. 궁금한 점은 같은 대화에 질문으로 남기고 답이 달리면 같은 브랜치에서 이어 갑니다. 합치는 일은 권한이 있는 사람만 할 수 있고, 합쳐도 스테이징까지만 배포됩니다.",
+      verification: "2026년 6월부터 10월까지 이 흐름으로 만든 PR 10건을 검토해 합쳤습니다. 같은 기간 실행 21회 가운데 8회는 실패했습니다. 같은 커밋의 검사가 두 번 돌아 합치기가 계속 거절되던 문제는, 이름이 같은 검사 중 가장 최근 결과만 보도록 고치고 테스트로 남겼습니다.",
+      principle: "구현은 맡기되, 합칠지는 사람이 정합니다",
+      tradeoff: "실행 한도에 닿으면 작업을 저장하고 멈춥니다. PR이 열렸다고 완료로 보지 않으므로, 검사 결과와 실제 화면을 확인하는 시간은 그대로 남습니다.",
+      reference: { label: "Claude Code · GitHub Actions에서 실행하기", href: "https://code.claude.com/docs/en/github-actions" },
+      sources: [],
+    },
+    {
       id: "admin-stats-cache",
+      area: "데이터와 운영",
       category: "통계 조회 · 캐시 갱신",
       title: "배포 직후에도 이전 통계를 먼저 보여주고 뒤에서 다시 계산",
       problem: "운영자 통계는 프로세스 메모리에만 캐시했습니다. 배포로 API가 교체되자 캐시가 비었고, 직후에 열린 활동·기능 사용·재사용 통계 세 화면에서 MySQL의 15초 실행 제한을 넘겨 5xx 응답이 6건 발생했습니다.",
@@ -246,6 +409,7 @@ export const workExperiences = {
     },
     {
       id: "instagram-collection-cadence",
+      area: "데이터와 운영",
       category: "Instagram 수집 · 배치 재시도",
       title: "하루를 넘긴 수집 배치를 나누고, 같은 누락을 반복해서 훑지 않게",
       problem: "오래된 게시물 지표 수집은 매일 전체를 조회했고, 누락 복구는 전체 게시물 목록을 훑어도 같은 차이가 남는 계정을 다시 조회했습니다. 배포 재시작이 몇 차례 작업을 끊었고, 배포가 없던 2026년 10월 25일 회차는 24시간을 넘어 다음 회차가 건너뛰어졌습니다.",
@@ -258,6 +422,7 @@ export const workExperiences = {
     },
     {
       id: "dm-recovery",
+      area: "AI 매니저와 자동 DM",
       category: "메시지 발송 운영",
       title: recoveryDecision.title,
       problem: recoveryDecision.pressure,
@@ -267,6 +432,7 @@ export const workExperiences = {
     },
     {
       id: "snapshot-storage",
+      area: "데이터와 운영",
       category: "데이터 설계",
       title: "게시물 12개의 최신 지표를 읽기 위해 5,845행을 정렬하던 쿼리 개선",
       problem: "한 쿼리에 게시물 ID를 모아도 각 게시물의 누적 스냅샷 이력 전체가 반환됐습니다. 목록에 필요한 것은 게시물별 최신 누적 지표 한 행이었습니다.",
@@ -278,6 +444,7 @@ export const workExperiences = {
     },
     {
       id: "native-web-compatibility",
+      area: "화면과 앱",
       category: "앱·웹 호환",
       title: "업데이트 순서가 달라도 앱과 웹의 버튼이 겹치지 않게",
       problem: "아이폰의 넓은 화면에서 네이티브 탭과 웹의 빠른 실행 버튼이 같은 공간을 차지했습니다. 앱 업데이트와 웹 배포는 사용자에게 서로 다른 시점에 도착합니다.",
@@ -290,6 +457,7 @@ export const workExperiences = {
     },
     {
       id: "schema-before-deploy",
+      area: "데이터와 운영",
       category: "DB 마이그레이션 · 배포 복구",
       title: "새 컬럼이 준비된 뒤에만 새 API로 트래픽을 넘기기",
       problem: "새 구독 컬럼을 읽는 API가 먼저 배포되고 DB 변경이 누락돼 사용자 전체 정보를 읽는 요청이 500을 반환했습니다. 배포가 SQL 적용 여부를 확인할 방법이 없었습니다. 이후에는 한 SQL 파일에서 컬럼 추가만 성공하고 인덱스 생성 전에 끊기면 재실행도 중복 컬럼 오류로 멈출 수 있었습니다.",
@@ -302,6 +470,7 @@ export const workExperiences = {
     },
     {
       id: "store-subscription-history",
+      area: "캠페인과 결제",
       category: "구독 운영 · 상태 이력",
       title: "스토어 구독을 복원해도 해지 예약과 해지 집계가 유지되게",
       problem: "App Store에서 자동 갱신을 꺼도 이미 결제한 기간에는 유료 권리가 남습니다. 갱신 정보가 없는 구매 복원이 해지 예약을 풀거나 같은 해지 통지의 재전송이 최초 해지 시점을 밀었습니다. 운영 집계는 현재 구독 행의 해지 시각을 읽어, 만료나 재구독 뒤 과거 해지까지 사라졌습니다.",
@@ -314,6 +483,7 @@ export const workExperiences = {
     },
     {
       id: "campaign-payout-calendar",
+      area: "캠페인과 결제",
       category: "캠페인 정산 · 영업일 계산",
       title: "한국과 일본의 원고료 지급 약속을 영업일로 계산",
       problem: "원화는 게시 마감 다음 날부터 2~3영업일이 기준이고, 엔화는 현지 실제 게시일에 따라 월말 또는 다음 달 15일까지 입금해야 했습니다. 같은 지급 대기 상태여도 기산일과 휴일 처리 방향이 달랐습니다. 사용자가 선택한 ‘마감일 24시’를 DB가 익일 0시로 저장해 원화 기한이 하루 밀리는 경우도 있었습니다.",
@@ -326,6 +496,7 @@ export const workExperiences = {
     },
     {
       id: "first-instagram-onboarding",
+      area: "화면과 앱",
       category: "초기 서비스 · 온보딩",
       title: "카카오 로그인 뒤 Instagram 연결을 이어서 완료하도록 설계",
       problem: "초기 포크레터에서 로그인 여부만 확인하면, 카카오로 로그인했지만 분석할 Instagram 계정이 없는 사용자도 대시보드로 들어갔습니다. 새 탭에서 다시 열었을 때도 사용자가 어느 단계부터 이어야 할지 안내할 수 있어야 했습니다.",
@@ -338,6 +509,7 @@ export const workExperiences = {
     },
     {
       id: "poki-on-demand-insights",
+      area: "AI 매니저와 자동 DM",
       category: "초기 AI · 지표 조회와 응답 검증",
       title: "포키가 질문에 필요한 Instagram 지표만 조회하도록 설계",
       problem: "초기 포키는 질문 종류에 관계없이 계정 정보와 최근 성과, 게시물, 팔로워 통계를 프롬프트에 넣었습니다. 단순한 질문에도 불필요한 데이터를 전송했고, 게시물이나 기간을 더 좁혀야 할 때 답변 도중 다시 조회할 수 없었습니다.",
@@ -350,6 +522,7 @@ export const workExperiences = {
     },
     {
       id: "creator-ad-price-model",
+      area: "캠페인과 결제",
       category: "초기 데이터 제품 · 광고 단가 추정",
       title: "자기신고 단가를 추정하는 모델과 협상에 쓸 제안 범위를 분리",
       problem: "크리에이터가 광고 제안에 답할 때 적정 단가를 가늠할 근거가 부족했습니다. 초기에는 팔로워 수를 기준으로 피드와 릴스 가격을 추정했지만, 표본이 적고 사용자가 입력한 가격에는 희망가와 제안가도 섞일 수 있었습니다.",
@@ -405,6 +578,17 @@ export const workExperiences = {
       verification: "한 브랜드의 30일치 계산을 같은 범위로 비교했습니다. 메모리 지표와 환경은 당시 따로 기록되지 않았습니다. 운영 DB 대조에서 수치는 일치했고 공동 순위 상품 한 쌍의 표시 순서만 달랐습니다.",
       sources: [
         { label: "기술 글 · 전후 측정 조건과 운영 데이터 결과 대조", href: "/writing/geo-aggregation-memory" },
+      ],
+    },
+    {
+      id: "plan-card-reuse",
+      category: "서버 렌더링 · 계산 재사용",
+      title: "집계는 캐시했는데, 추천 카드 하나가 화면 일곱 개를 붙잡고 있었습니다",
+      problem: "집계 캐시가 차 있는 두 번째 요청에서도 화면 일곱 개는 1.5초 넘게 걸렸습니다. 이 화면들에만 있는 추천 액션 카드가 요청마다 규칙 계산을 다시 돌렸습니다. CPU를 쓰는 동기 계산이 Node의 이벤트 루프를 막아, 카드를 Suspense로 감싸도 화면 뼈대조차 먼저 나가지 못했습니다.",
+      change: "집계 결과 객체를 기준으로 계산 결과를 다시 쓰고, 사용자가 바꾸는 액션 상태와 실행 가이드는 요청마다 읽어 비교합니다. 하나라도 달라지면 다시 계산합니다. 수집이 끝나면 기본 화면 10개를 미리 불러 첫 방문도 계산을 기다리지 않게 했습니다.",
+      verification: "2026년 11월 13일 운영 서버에서 응답을 끝까지 받은 시간은 1.57~1.87초에서 0.16~0.70초로 줄었습니다. 같은 집계와 같은 액션이면 다시 계산하지 않고, 액션 상태가 바뀌면 다시 계산하는지 테스트로 남겼습니다. 기본이 아닌 조건을 고르면 첫 조회에서는 여전히 계산을 기다립니다.",
+      sources: [
+        { label: "기술 글 · 화면 일곱 개가 1.5초 넘게 걸린 이유", href: "/writing/plan-card-event-loop" },
       ],
     },
     {

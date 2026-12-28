@@ -36,6 +36,11 @@ export default function GeoSeoAutomationPage() {
               <p className="leading-7 text-neutral-700">후속 코드에서는 사용자 지정 필터의 상세 계산을 한 번에 하나씩 실행하고 최대 4건을 대기시킵니다. 건당 20초를 가정해 실행 중인 작업까지 최대 100초를 배정하고, 120초 프록시 제한 안에서 조회와 렌더링 시간을 확보하는 기준입니다. 기본 화면과 예열은 대기 상한에서 제외됩니다.</p>
               <Link href="/writing/geo-aggregation-memory" className="text-link">GEO 집계 메모리 개선과 검증 →</Link>
             </section>
+            <section className="space-y-3 py-7">
+              <h3 className="text-xl font-semibold tracking-tight">캐시가 있어도 느리던 화면 일곱 개</h3>
+              <p className="leading-7 text-neutral-700">집계는 이미 캐시했는데 두 번째로 여는 화면도 1.5초 넘게 걸렸습니다. 느린 화면에만 있던 추천 카드가 요청마다 규칙 계산을 다시 돌려 Node 이벤트 루프를 막았고, Suspense로 감싸도 화면 뼈대가 먼저 나가지 못했습니다. 계산 결과를 다시 쓰되 사용자가 액션 상태를 바꾸면 바로 다시 계산하게 했습니다. 2026년 11월 13일 운영 서버의 응답은 <strong>1.57~1.87초에서 0.16~0.70초</strong>로 줄었습니다.</p>
+              <Link href="/writing/plan-card-event-loop" className="text-link">원인을 좁힌 과정과 다시 쓰는 조건 →</Link>
+            </section>
             <section id="customer-cms" className="scroll-mt-8 space-y-3 py-7">
               <h3 className="text-xl font-semibold tracking-tight">CMS 반영 시각과 검색 재측정 시각을 따로 기록</h3>
               <p className="leading-7 text-neutral-700">새 글은 비공개 초안으로, 기존 페이지 보강은 편집 할 일로 보냅니다. 같은 액션 ID를 다시 보내면 처음 만든 작업을 돌려주므로, 응답이 끊겨도 같은 액션을 재시도할 수 있습니다. CMS에서 게시하거나 반영 표시를 하면 해당 브랜드의 액션에 반영 시각을 남깁니다.</p>

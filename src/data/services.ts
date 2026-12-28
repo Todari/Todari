@@ -174,7 +174,7 @@ export const services: Service[] = [
     publicRepository: "https://github.com/Todari/2024-haeng-dong",
     status: "운영 중",
     period: "2024 팀 프로젝트 · 2026 개인 포크",
-    role: "원팀에서 서비스 기획·UI/UX와 프론트엔드를 맡았습니다. 이후 개인 포크에서 정산 API와 데이터 검증을 개선했습니다.",
+    role: "원팀에서 서비스 기획·UI/UX와 프론트엔드를 맡아 PR 87건을 병합하고 동료 PR 151건을 리뷰했습니다. 이후 개인 포크에서 정산 API와 데이터 검증을 개선했습니다.",
     tags: ["React", "TypeScript", "PWA"],
     color: "#a855f7",
     gradient: "from-purple-500 to-fuchsia-600",

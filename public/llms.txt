@@ -23,6 +23,8 @@
 
 ## Writing
 
+- **탭을 옮길 때마다 앱이 웹 문서를 새로 열고 있었다** — https://todari.dev/writing/app-tab-document — 포크레터 iOS 앱에서 탭을 왕복할 때 새로 열리던 웹 문서를 2회에서 0회로 줄인 기록. 문서를 유지하고 fragment로 방문 기록만 남김. iOS 26.5·27.2 시뮬레이터와 로컬 모의 API에서 확인했으며 운영 프레임 시간은 미측정.
+- **캐시가 있는데도 화면 일곱 개가 1.5초 넘게 걸린 이유** — https://todari.dev/writing/plan-card-event-loop — AiBright의 추천 카드가 Node 이벤트 루프를 막던 문제. 계산 결과 재사용 조건을 정해 운영 서버 응답이 1.57~1.87초에서 0.16~0.70초로 감소(2026-11-13, 캐시가 찬 두 번째 요청).
 - **승인 카드가 두 장이면 같은 답장이 두 번 나갈까?** — https://todari.dev/writing/poki-reply-concurrency — 포키의 발송 대상 선점, 외부 호출 전 잠금 해제, 응답 유실과 재전송 기준. 격리 MySQL 8.4와 모의 전송으로 검증.
 
 - **게시물 지표를 JSON에 담았다가 숫자 컬럼으로 옮긴 이유** — https://todari.dev/writing/snapshot-50m-rows — 게시물 12개의 지표 요청에서 5,845행 정렬을 인덱스 115항목과 테이블 12행 읽기로 변경한 2026년 10월 기록. 누적 행 필터와 유니크 키 조인을 가상 데이터로 검증.
@@ -64,6 +66,13 @@
 ## Portfolio case study and archive
 
 - 포크레터 기술 사례 · AI 답장 동시 승인, 광고 단가 모델과 수집 워커의 설계, 관련 구현과 회귀 테스트. https://todari.dev/#forcletter-engineering
+- 포크레터 · 많이 쓰는 화면부터 SwiftUI로 옮긴 순서와 서버 설정으로 되돌리기. https://todari.dev/work/forcletter#native-screen-rollout
+- 포크레터 · 조회 캐시의 복원 순서, 겹친 드로어의 방문 기록, 키보드와 입력창. https://todari.dev/work/forcletter#query-cache-restore · https://todari.dev/work/forcletter#drawer-history-stack · https://todari.dev/work/forcletter#keyboard-layout-cost
+- 포크레터 · 프로필 링크 504가지 조합의 배치와 글자 대비, PR마다 실행하는 디자인 규칙 검사. https://todari.dev/work/forcletter#profile-link-layout-matrix · https://todari.dev/work/forcletter#design-rules-in-ci
+- 포크레터 · BINARY 비교가 인덱스를 막아 생긴 DB 과부하, 하루 경계에서 섞인 지표. https://todari.dev/work/forcletter#binary-join-index · https://todari.dev/work/forcletter#insight-day-boundary
+- 포크레터 · 1:1 광고 제안을 모집형 캠페인으로 바꾼 판단, 성공 기준을 먼저 정한 기능 비교, AI 답변 채점기의 검증. https://todari.dev/work/forcletter#campaign-recruiting-model · https://todari.dev/work/forcletter#first-dm-button-experiment · https://todari.dev/work/forcletter#grader-check
+- 포크레터 · iOS의 Instagram 연결 404, 함수 실행 리전, 메신저 요청을 PR로 구현하는 자동화. https://todari.dev/work/forcletter#instagram-login-weblink · https://todari.dev/work/forcletter#function-region · https://todari.dev/work/forcletter#dev-request-flow
+- 행동대장 · 팀이 함께 쓴 바텀시트, 서버 상태와 화면 상태의 분리와 코드 리뷰. https://todari.dev/work/haengdong#bottom-sheet-exit · https://todari.dev/work/haengdong#server-state-separation
 - 포키의 도구 호출과 대체 모델 선택. https://todari.dev/work/forcletter#poki-fallback-turn
 - 광고주의 중복 취소 요청과 크레딧 반환. https://todari.dev/work/forcletter#campaign-selection-cancellation
 - 같은 시각에 등록된 캠페인을 보존하는 커서. https://todari.dev/work/forcletter#campaign-pagination-precision

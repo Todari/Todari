@@ -5,7 +5,7 @@ import { aggregationDecision, attributionDecision, forcletterDesignDecisions, re
 export const metadata: Metadata = {
   title: "기술 글",
   description:
-    "포크레터의 MySQL 조회 계획과 AI 에이전트의 동시성 제어, 광고 실험과 마케팅 자동화 등 제품을 만들고 운영하며 내린 판단을 기록합니다.",
+    "포크레터의 앱 화면 전환과 MySQL 조회 계획, AI 에이전트의 동시성 제어, 광고 실험과 마케팅 자동화 등 제품을 만들고 운영하며 내린 판단을 기록합니다.",
   alternates: { canonical: "https://todari.dev/writing" },
 };
 
@@ -16,6 +16,13 @@ const posts = [
     title: "articleTitle" in item ? item.articleTitle : item.title,
     description: item.choice,
   })),
+  {
+    slug: "plan-card-event-loop",
+    label: "서버 렌더링",
+    title: "캐시가 있는데도 화면 일곱 개가 1.5초 넘게 걸린 이유",
+    description:
+      "추천 카드가 요청마다 규칙 계산을 다시 돌려 Node 이벤트 루프를 막고 있었습니다. Suspense로도 풀리지 않던 이유와, 계산 결과를 다시 써도 되는 조건을 정한 과정입니다.",
+  },
   {
     slug: "geo-aggregation-memory",
     label: "메모리 최적화",

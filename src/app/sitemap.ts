@@ -22,6 +22,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: "https://todari.dev/writing/app-tab-document",
+      lastModified: new Date("2026-12-28"),
+      changeFrequency: "yearly",
+      priority: 0.7,
+    },
+    {
+      url: "https://todari.dev/writing/plan-card-event-loop",
+      lastModified: new Date("2026-12-28"),
+      changeFrequency: "yearly",
+      priority: 0.7,
+    },
+    {
       url: "https://todari.dev/writing/poki-reply-concurrency",
       lastModified: new Date("2026-12-21"),
       changeFrequency: "yearly",

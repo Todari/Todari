@@ -6,7 +6,7 @@ import { H2, P } from "../../writing/shell";
 
 export const metadata: Metadata = {
   title: "포크레터 · 채널 분석, AI 에이전트, 캠페인 정산과 모바일 앱",
-  description: "채널 성과 지표의 저장 방식을 바꾼 이유, 크리에이터 광고 제안가의 평가 기준, 수집 워커를 분리한 뒤 달라진 배포 구조를 소개합니다.",
+  description: "탭을 옮겨도 화면이 남는 iOS 앱, 채널 성과 지표의 저장 방식을 바꾼 이유, 크리에이터 광고 제안가의 평가 기준, 수집 워커를 분리한 뒤 달라진 배포 구조를 소개합니다.",
   alternates: { canonical: "https://todari.dev/work/forcletter" },
 };
 
@@ -39,6 +39,28 @@ export default function ForcletterPage() {
         <section aria-labelledby="engineering-title">
           <h2 id="engineering-title" className="section-heading mb-4">설계와 검증</h2>
           <div className="divide-y divide-[var(--portfolio-rule)] border-t border-[var(--portfolio-rule)]">
+            <section className="space-y-3 py-7">
+              <h3 className="text-xl font-semibold tracking-tight">탭을 옮겨도 보던 화면이 그대로 남도록</h3>
+              <p className="leading-7 text-neutral-700">iOS 앱은 뒤로 밀기 기록을 남기려고 탭을 누를 때마다 웹 문서를 새로 열었습니다. 문서가 바뀌면 React 상태와 스크롤 위치가 함께 사라져, 렌더링을 줄여도 깜빡임이 남았습니다. 많이 쓰는 화면을 SwiftUI로 옮긴 뒤에는 웹 문서를 그대로 두고 방문 기록만 한 건 남기도록 바꿨습니다.</p>
+              <table className="w-full text-left text-[15px] leading-6">
+                <caption className="pb-2 text-left text-sm text-neutral-600">탭을 한 번 왕복할 때 새로 열린 문서 · 시뮬레이터와 로컬 모의 API · 2026.11.19</caption>
+                <tbody className="divide-y divide-[var(--portfolio-rule)] border-y border-[var(--portfolio-rule)]">
+                  <tr>
+                    <th scope="row" className="w-1/3 py-3 pr-4 font-medium">Safari</th>
+                    <td>수정 전후 모두 0회</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="py-3 pr-4 font-medium">앱 (iOS 26.5, 27.2)</th>
+                    <td>2회에서 0회로 줄어듦</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p className="leading-7 text-neutral-700">SwiftUI 전환은 이용 시간의 약 70%가 몰린 광고 제안과 홈에서 시작했습니다. 주소마다 네이티브 화면이 있으면 그 화면을, 없으면 기존 웹 화면을 엽니다. 화면 44개를 담은 버전이 2026년 11월 20일 App Store 심사를 통과했고, 문제가 생기면 심사를 기다리지 않고 서버 설정으로 웹에 되돌릴 수 있습니다.</p>
+              <div className="flex flex-wrap gap-x-6">
+                <Link href="/writing/app-tab-document" className="text-link">문서를 유지한 탭 이동 살펴보기 →</Link>
+                <a href="#native-screen-rollout" className="text-link">SwiftUI로 옮긴 순서와 되돌리기 ↓</a>
+              </div>
+            </section>
             <section className="space-y-3 py-7">
               <h3 className="text-xl font-semibold tracking-tight">게시물 12개의 최신 조회수를 읽는 비용</h3>
               <p className="leading-7 text-neutral-700">성과 지표를 JSON에서 숫자 컬럼으로 옮기니 SQL로 집계하기 쉬워졌습니다. 그런데 게시물 목록을 열 때마다 과거 기록을 전부 정렬하고, 그중 게시물당 한 행만 쓰고 있었습니다. 인덱스에서 게시물별 최신 시각을 먼저 찾고 해당 시각의 값만 유니크 키로 읽도록 바꿨습니다.</p>
